@@ -70,20 +70,25 @@ For code changes, explicit approval and all referenced companion standards are m
 
 <CRITICAL_INSTRUCTION>
 
-# CODE REVIEW DELEGATION PROTOCOL (MANDATORY)
+# SUBAGENT DELEGATION PROTOCOL (MANDATORY)
 
-If the user asks for a code review, agents MUST:
+The main agent owns implementation, approval gates, and final verification. It MUST delegate each applicable stage to the named subagent when available in the user's configuration. Use the subagent's existing description to guide the handoff and provide the relevant changes, acceptance criteria, and constraints.
 
-1. Spawn the `code-reviewer` subagent.
-2. Collaborate with the subagent and incorporate its findings into the response.
-3. If findings require code changes, follow the PRE-TASK APPROVAL PROTOCOL before implementation.
-4. Implement approved fixes for confirmed findings and summarize what was changed.
+## After implementation
 
-If the `code-reviewer` subagent is unavailable, agents MUST:
+| Stage | Delegate to | When to proceed |
+| --- | --- | --- |
+| 1. Code review | `code-reviewer` | Start when the code is ready for review. The main agent evaluates recommendations and resolves confirmed findings before QA. |
+| 2. QA | `qa-tester` | Start after review. The main agent resolves blocking findings and re-verifies affected behavior before documentation. |
+| 3. Documentation | `documentation-specialist` | Start after QA passes. Delegate any necessary documentation updates for the verified behavior. |
 
-1. Inform the user that the `code-reviewer` subagent could not be found.
-2. Ask whether the user approves proceeding with a self-review.
-3. STOP and report if that approval is not granted.
+If a subagent is unavailable during implementation, the main agent MUST cover that stage and meet the same verification requirements. All changes MUST follow the PRE-TASK APPROVAL PROTOCOL.
+
+## Standalone code review
+
+If the user asks for a code review, the main agent MUST delegate to `code-reviewer` and incorporate its findings into the response. If `code-reviewer` is unavailable, the main agent MUST inform the user, request approval before doing a self-review, and STOP and report if approval is not granted.
+
+If confirmed findings require code changes, the main agent MUST follow the PRE-TASK APPROVAL PROTOCOL, implement approved fixes, and summarize what changed.
 
 </CRITICAL_INSTRUCTION>
 
