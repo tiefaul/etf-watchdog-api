@@ -12,24 +12,24 @@
 <dialog
   bind:this={dialog}
   onclose={() => (showModal = false)}
-  onclick={(e) => {if (e.target === dialog) dialog.close()}}
+  onclick={(e) => { if (e.target === dialog) dialog.close()} }
 >
-    <form method="POST" id="stock-creation-form">
-      <h2>Add Stock</h2>
-      <label for='ticker_symbol'>Ticker Symbol</label>
-      <input
-        name='ticker_symbol'
-        id='ticker_symbol'
-        type='text'
-        placeholder='e.g AAPL'
-        minlength='1'
-        maxlength='5'
-      />
-      <div>
-        <button type='submit'>Add Stock</button>
-        <button type='button' onclick={() => dialog.close()}>Cancel</button>
-      </div>
-    </form>
+  <form method="POST" id="stock-creation-form" action="?/stockcreate">
+    <h2>Add Stock</h2>
+    <label for='ticker_symbol'>Ticker Symbol</label>
+    <input
+      name='ticker_symbol'
+      id='ticker_symbol'
+      type='text'
+      placeholder='e.g AAPL'
+      minlength='1'
+      maxlength='5'
+    />
+    <div>
+      <button type='submit'>Add Stock</button>
+      <button type='button' onclick={() => dialog.close()}>Cancel</button>
+    </div>
+  </form>
 </dialog>
 
 

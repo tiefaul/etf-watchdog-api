@@ -1,12 +1,16 @@
 <script lang="ts">
   interface SidebarDialogProps {
     showSidebar: boolean,
-    sidebarSymbol: string
+    sidebarSymbol: string,
+    companyName: string,
+    closingPrice: string
   }
 
   let {
     showSidebar = $bindable(),
-    sidebarSymbol = ''
+    sidebarSymbol = 'Placeholder Symbol',
+    companyName = 'Placeholder Company Name',
+    closingPrice = '100'
     }: SidebarDialogProps = $props();
 
   let dialog: HTMLDialogElement;
@@ -30,7 +34,9 @@
 
 <dialog bind:this={dialog}>
   <button aria-label="close sidebar" class="fa-solid fa-x" {onclick}></button>
-  <h1>This is a test: {sidebarSymbol}</h1>
+  <h1>{sidebarSymbol}</h1>
+  <h2>{companyName}</h2>
+  <p>Closing price: {closingPrice}</p>
 </dialog>
 
 

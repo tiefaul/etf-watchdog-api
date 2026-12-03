@@ -14,7 +14,7 @@ export const load = async () => {
   const listStocks = await getStocks();
   let stocks: Array<Stocks> = [];
 
-  listStocks.forEach((stock) => 
+  listStocks.forEach((stock) =>
     stocks.push({
          ticker_symbol: stock.ticker_symbol,
          price: stock.close_price.toFixed(2).toString(),
@@ -26,8 +26,11 @@ export const load = async () => {
 
 
 export const actions = {
-  default: async ({ request }) => {
+  stockcreate: async ({ request }) => {
     const data = await request.formData();
     await createStock(data.get('ticker_symbol') as string);
+  },
+  stockdate: async ({ request }) => {
+    const data = await request.formData();
   }
 } satisfies Actions;
