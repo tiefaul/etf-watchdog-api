@@ -104,7 +104,7 @@ export const getStocks = async (): Promise<GetStock[]> => {
 }
 
 
-export const getStockPrice = async (ticker_symbol: string): Promise<StockPrice> => {
+export const getStockPrice = async (ticker_symbol: string, date: string): Promise<StockPrice> => {
    const data = await getClient(`${ticker_symbol}/price`);
    return data;
 }

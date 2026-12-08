@@ -1,4 +1,7 @@
 <script lang="ts">
+  import { enhance } from '$app/forms';
+
+  // Bindable is needed here because we are sending the falsy value of showModal up to the parent.
   let { showModal = $bindable() }: { showModal: boolean }  = $props();
   let dialog: HTMLDialogElement;
 
@@ -8,13 +11,12 @@
 </script>
 
 
-<!-- Bindable is needed here because we are sending the falsy value of showModal up to the parent. -->
 <dialog
   bind:this={dialog}
   onclose={() => (showModal = false)}
   onclick={(e) => { if (e.target === dialog) dialog.close()} }
 >
-  <form method="POST" id="stock-creation-form" action="?/stockcreate">
+  <form method="POST" id="stock-creation-form" action="?/stockcreate" use:enhance>
     <h2>Add Stock</h2>
     <label for='ticker_symbol'>Ticker Symbol</label>
     <input
@@ -26,7 +28,7 @@
       maxlength='5'
     />
     <div>
-      <button type='submit'>Add Stock</button>
+      <button type='submit' onclick={() => dialog.close()}>Add Stock</button>
       <button type='button' onclick={() => dialog.close()}>Cancel</button>
     </div>
   </form>

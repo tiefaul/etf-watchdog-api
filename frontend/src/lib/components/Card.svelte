@@ -29,7 +29,7 @@
     id="trash"
     class="fa-solid fa-trash"
     title="remove"
-    onclick={async () => {deleteStock(ticker_symbol); window.location.reload()}}
+    onclick={async () => { await deleteStock(ticker_symbol); window.location.reload()}}
     >
   </button>
 </div>

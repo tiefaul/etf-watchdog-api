@@ -28,8 +28,10 @@ export const load = async () => {
 export const actions = {
   stockcreate: async ({ request }) => {
     const data = await request.formData();
-    await createStock(data.get('ticker_symbol') as string);
+    await createStock(String(data.get('ticker_symbol')));
+    return { success: true };
   },
+
   stockdate: async ({ request }) => {
     const data = await request.formData();
   }
