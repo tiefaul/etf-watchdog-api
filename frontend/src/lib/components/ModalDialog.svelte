@@ -16,20 +16,21 @@
   onclose={() => (showModal = false)}
   onclick={(e) => { if (e.target === dialog) dialog.close()} }
 >
-  <form method="POST" id="stock-creation-form" action="?/stockcreate" use:enhance>
+  <form method="POST" id="stock-creation-form" action="?/stockCreate" use:enhance>
     <h2>Add Stock</h2>
     <label for='ticker_symbol'>Ticker Symbol</label>
-    <input
-      name='ticker_symbol'
-      id='ticker_symbol'
-      type='text'
-      placeholder='e.g AAPL'
-      minlength='1'
-      maxlength='5'
-    />
+      <input
+        name='ticker_symbol'
+        id='ticker_symbol'
+        type='text'
+        placeholder='e.g AAPL'
+        minlength='1'
+        maxlength='5'
+        required
+      />
     <div>
-      <button type='submit' onclick={() => dialog.close()}>Add Stock</button>
-      <button type='button' onclick={() => dialog.close()}>Cancel</button>
+      <button type='submit'>Add Stock</button>
+      <button type='button' onclick={() => dialog.close()}>Close</button>
     </div>
   </form>
 </dialog>

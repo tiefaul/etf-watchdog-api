@@ -25,14 +25,18 @@ export const load = async () => {
   }
 
 
-export const actions = {
-  stockcreate: async ({ request }) => {
+export const actions: Actions = {
+  // Used by ModalDialog component
+  stockCreate: async ({ request }) => {
     const data = await request.formData();
-    await createStock(String(data.get('ticker_symbol')));
+    const tickerSymbol = String(data.get('ticker_symbol'))
+
+    await createStock(tickerSymbol);
+
     return { success: true };
   },
 
-  stockdate: async ({ request }) => {
-    const data = await request.formData();
-  }
+  // stockDate: async ({ request }) => {
+  //   const data = await request.formData();
+  // }
 } satisfies Actions;
