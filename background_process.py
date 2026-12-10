@@ -8,6 +8,7 @@ database and update their price to the most recent closing price.
 
 import argparse
 import sys
+import time
 from datetime import date as date_cls
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
@@ -82,6 +83,7 @@ def main():
     host = args.protocol + f'://{args.host}:{args.port}/api/etfs/'
     client = session()
     try:
+        count = 0 # Keep track of stock count for time.sleep
         stocks = get_stocks(client, host)
         current_date = datetime.now(ZoneInfo("America/New_York"))
         target_closing_day = get_latest_closing_day(current_date)
@@ -91,6 +93,12 @@ def main():
                 symbol, date = get_data(stock)
                 if compare_datetime(date, target_date):
                     continue
+                # Twelve data api only allows 8 requests per minute.
+                if count != 0 and count % 7 == 0:
+                    print('Sleeping for 60 seconds...')
+                    time.sleep(60)
+                    print('Resuming...')
+                count += 1
                 update_price(client, host, target_closing_day, symbol)
             except (BackgroundProcessError, ValueError) as error:
                 print(error)
