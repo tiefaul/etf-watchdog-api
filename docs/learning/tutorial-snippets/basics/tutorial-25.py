@@ -23,12 +23,15 @@ fake_users_db = {
 
 app = FastAPI()
 
+
 def fake_hash_password(password: str):
     return "fakehashed" + password
+
 
 # This sets up OAuth2 password bearer authentication.
 # The token will be extracted from requests using this scheme.
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="token")
+
 
 # User model: represents a user with username, email, full_name, and disabled fields.
 class User(BaseModel):
@@ -37,9 +40,11 @@ class User(BaseModel):
     full_name: str | None = None
     disabled: bool | None = None
 
+
 # Class that takes in the User model above and adds a hashed_password field
 class UserInDB(User):
     hashed_password: str
+
 
 # This function grabs a username from a db (fake_users_db) and unpacks it into the UserInDB model.
 def get_user(db, username: str):
@@ -47,10 +52,12 @@ def get_user(db, username: str):
         user_dict = db[username]
         return UserInDB(**user_dict)
 
+
 # This function simulates decoding a token and creates a User object.
 def fake_decode_token(token):
     user = get_user(fake_users_db, token)
     return user
+
 
 # This async function gets a token from the request using oauth2_scheme.
 # It then decodes the token using fake_decode_token and returns the User object.
@@ -64,15 +71,17 @@ async def get_current_user(token: Annotated[str, Depends(oauth2_scheme)]):
         )
     return user
 
+
 # This async function depends on get_current_user to get the current user.
 # It checks if the user is disabled and raises an error if so.
 # Otherwise, it returns the current user.
 async def get_current_active_user(
-    current_user: Annotated[User, Depends(get_current_user)]
+    current_user: Annotated[User, Depends(get_current_user)],
 ):
     if current_user.disabled:
         raise HTTPException(status_code=400, detail="Inactive user")
     return current_user
+
 
 # API endpoint: /tokenUrl
 # This endpoint is used to get a token.
@@ -92,8 +101,11 @@ async def login(form_data: Annotated[OAuth2PasswordRequestForm, Depends()]):
 
     return {"access_token": user.username, "token_type": "bearer"}
 
+
 # API endpoint: /users/me
 # Depends on get_current_user, so it returns the current user (decoded from token).
 @app.get("/users/me")
-async def read_users_me(current_user: Annotated[User, Depends(get_current_active_user)]):
+async def read_users_me(
+    current_user: Annotated[User, Depends(get_current_active_user)],
+):
     return current_user

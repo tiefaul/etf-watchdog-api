@@ -40,6 +40,7 @@ This doc is meant to track my conversations with VsCode's Copilot feature. I use
 ```python
 from enum import Enum
 
+
 class Day(Enum):
     MONDAY = 1
     TUESDAY = 2
@@ -49,11 +50,12 @@ class Day(Enum):
     SATURDAY = 6
     SUNDAY = 7
 
+
 # Usage:
 today = Day.WEDNESDAY
-print(today)           # Output: Day.WEDNESDAY
-print(today.value)     # Output: 3
-print(today.name)      # Output: 'WEDNESDAY'
+print(today)  # Output: Day.WEDNESDAY
+print(today.value)  # Output: 3
+print(today.name)  # Output: 'WEDNESDAY'
 ```
 
 ---
@@ -194,6 +196,7 @@ def count_up_to(n):
     while count <= n:
         yield count
         count += 1
+
 
 for num in count_up_to(5):
     print(num)

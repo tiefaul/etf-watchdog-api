@@ -1,4 +1,3 @@
-
 # Import FastAPI for building the API, BaseModel and EmailStr for data validation, Union for type hints
 from fastapi import FastAPI
 from pydantic import BaseModel, EmailStr
@@ -51,7 +50,10 @@ def fake_save_user(user_in: UserIn):
 async def create_user(user_in: UserIn):
     user_saved = fake_save_user(user_in)
     return user_saved
-#-------------------------------------------------------------------------------#
+
+
+# -------------------------------------------------------------------------------#
+
 
 # Pydantic model for an item
 class Item(BaseModel):
@@ -70,7 +72,10 @@ items = [
 @app.get("/items/", response_model=list[Item])
 async def read_items():
     return items
-#-------------------------------------------------------------------------------#
+
+
+# -------------------------------------------------------------------------------#
+
 
 # Base model for items with a type
 class BaseItem(BaseModel):
@@ -105,7 +110,10 @@ items2 = {
 @app.get("/items/{item_id}", response_model=Union[PlaneItem, CarItem])
 async def read_item(item_id: str):
     return items2[item_id]
-#-------------------------------------------------------------------------------#
+
+
+# -------------------------------------------------------------------------------#
+
 
 # GET endpoint to retrieve keyword weights as a dictionary
 @app.get("/keyword-weights/", response_model=dict[str, float])

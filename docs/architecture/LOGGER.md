@@ -102,6 +102,7 @@ They control how specific parts of the application handle logging.
 
 ```python
 import logging
+
 logger = logging.getLogger("my_module")
 ```
 

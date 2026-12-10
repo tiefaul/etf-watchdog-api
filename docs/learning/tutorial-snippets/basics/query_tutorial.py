@@ -5,31 +5,39 @@ from pydantic import AfterValidator
 
 app = FastAPI()
 
+
 # Example of a GET endpoint with query parameter validation using Annotated and Query
 @app.get("/items/")
-async def read_items(q: Annotated[str | None, Query(min_length= 3, max_length=50, pattern="^fixedquery$")] = None):
-     # If q is provided and matches the pattern, it will be included in the response
+async def read_items(
+    q: Annotated[
+        str | None, Query(min_length=3, max_length=50, pattern="^fixedquery$")
+    ] = None,
+):
+    # If q is provided and matches the pattern, it will be included in the response
     results = {"items": [{"item_id": "Foo"}, {"item_id": "Bar"}]}
     if q:
         results["items"].append({"q": q})
     return results
 
+
 # Example of a GET endpoint that accepts a list of query parameters with a default value
 @app.get("/list/")
 async def read_list(
     q: Annotated[
-        list[str] | None, # Input can be a list of strings or None, if None then the default value is used.
+        list[str]
+        | None,  # Input can be a list of strings or None, if None then the default value is used.
         Query(
             title="Query output",
             description="Query string for items to search in the database, has to be more than 3 characters.",
-            alias="list-query", # Example /list/?list-query=foobaritems&list-query=test
-            min_length=3
-            )
-        ] = ["foo", "bar"] # Default value.
+            alias="list-query",  # Example /list/?list-query=foobaritems&list-query=test
+            min_length=3,
+        ),
+    ] = ["foo", "bar"],  # Default value.
 ):
     # Returns the list of query items
     query_items = {"q": q}
     return query_items
+
 
 # Example data dictionary for demonstration purposes
 data = {
@@ -38,11 +46,13 @@ data = {
     "isbn-9781439512982": "Isaac Asimov: The Complete Stories, Vol. 2",
 }
 
+
 # Custom validator function to check if an ID starts with "isbn-" or "imdb-"
 def check_valid_id(id: str):
     if not id.startswith(("isbn-", "imdb-")):
         raise ValueError('Invalid ID format, it must start with "isbn-" or "imdb-"')
     return id
+
 
 # Example of using a custom validator with AfterValidator in a query parameter
 @app.get("/custom-validator/")
@@ -54,6 +64,6 @@ async def read_query(
     if id:
         item = data.get(id)
     else:
-        id, item = random.choice(list(data.items())) # Picks a random (key, value) pair
+        id, item = random.choice(list(data.items()))  # Picks a random (key, value) pair
 
     return {"id": id, "name": item}

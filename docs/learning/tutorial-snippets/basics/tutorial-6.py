@@ -7,6 +7,7 @@ from fastapi import FastAPI, Path, Query
 # Create a FastAPI application instance. This is the main entry point for your API.
 app = FastAPI()
 
+
 # Define a GET endpoint at /items/{item_id}
 # The function below will be called when a GET request is made to this path.
 @app.get("/items/{item_id}")
@@ -20,6 +21,6 @@ async def read_items(
     results = {"item_id": item_id}
     # If a query parameter was provided, add it to the results
     if q:
-        results.update({"q": q}) # type:ignore -- or results["q"] = q
+        results.update({"q": q})  # type:ignore -- or results["q"] = q
     # Return the results as a JSON response
     return results

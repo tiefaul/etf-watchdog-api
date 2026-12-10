@@ -3,6 +3,7 @@ from typing import Annotated, Literal
 
 # Import FastAPI for API creation, Query for query parameter handling.
 from fastapi import FastAPI, Query
+
 # Import BaseModel and Field from Pydantic for data validation and settings.
 from pydantic import BaseModel, Field
 
@@ -14,7 +15,7 @@ app = FastAPI()
 class FilterParams(BaseModel):
     # Forbid extra fields not defined in the model (strict validation)
     model_config = {"extra": "forbid"}
-    
+
     # limit: integer, default 100, must be >0 and <=100
     limit: int = Field(100, gt=0, le=100)
     # offset: integer, default 0, must be >=0
@@ -30,7 +31,7 @@ class FilterParams(BaseModel):
 @app.get("/items/")
 async def read_items(
     # The query parameters are automatically validated and parsed into example_query
-    example_query: Annotated[FilterParams, Query()]
+    example_query: Annotated[FilterParams, Query()],
 ):
     # Return the parsed and validated query parameters as JSON
     return example_query
