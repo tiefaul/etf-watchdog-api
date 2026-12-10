@@ -1,4 +1,5 @@
 import { getStocks, createStock } from '$lib/api/stocks';
+import { fail } from '@sveltejs/kit';
 import type { Actions } from './$types';
 
 
@@ -31,9 +32,13 @@ export const actions: Actions = {
     const data = await request.formData();
     const tickerSymbol = String(data.get('ticker_symbol'))
 
+    if (!tickerSymbol) {
+      return fail(400, { tickerSymbol, missing: true });
+    }
+
     await createStock(tickerSymbol);
 
-    return { success: true };
+    return { tickerSymbol, success: true };
   },
 
   // stockDate: async ({ request }) => {

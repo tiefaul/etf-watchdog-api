@@ -15,7 +15,6 @@
     shares = '0'
     }: CardProps = $props()
 
-
   // Example of what you can do with a function and CSS.
   // const displayRed = (number: string): string => {
   //   return parseInt(number) >= 0 ? 'green': 'red';
